@@ -1,14 +1,36 @@
-# 六张 Excel 表，怎样画出可以直接比较的试验曲线？
+# Excel 岩土试验曲线模板 | Geotechnical Test Curves
 
-[下载模拟工作簿](./simulated-specimens.xlsx?raw=true) · [查看六图对照原图](./six-specimens.png) · [运行 Python 示例](#python) · [横轴间距练习表](./axis-spacing.xlsx?raw=true)
+**[免费下载完整模板包 ZIP](https://github.com/fffiveyou/excel-test-curves-gallery/releases/download/v1.0.0/excel-test-curves-v1.0.0.zip)**　[查看版本与校验值](https://github.com/fffiveyou/excel-test-curves-gallery/releases/tag/v1.0.0)　[六图拼版示例](./six-specimens.png)
 
-同样是橙色曲线，S01 的峰值为 **575.7 kPa**，S06 为 **815.3 kPa**。如果每张图都把纵轴上限自动放在各自峰值附近，两条线看起来会差不多高。把六张图放在同一尺度下，就能读出两者相差 **239.6 kPa**。
+用 Excel 画三轴和直剪曲线，比较不同试件的峰值。解压后先打开 `geotech-curves.xlsx`，改一个数就能看到曲线和最大值一起更新。无需宏或 Python。
 
-![六幅应力应变曲线共用坐标，S01 至 S06 依次排列。全部为模拟数据。](./six-specimens.png)
+Editable Excel XY charts for triaxial and direct shear tests, with an optional Python example for six stress–strain plots. All data are simulated.
 
-本例由模拟数据绘制，仅用于练习排版与复核。工作簿中没有客户文件或真实试验结果。
+![左图分别取 600 和 900 kPa 为纵轴上限，右图共用 900 kPa 上限。两条模拟曲线的峰值相差 239.6 kPa。](./shared-scale.png)
 
-## 在 Excel 里复核
+左边两幅图中，峰值都接近图顶。右图保留了两组曲线各自的 25 个数据点，把两条曲线放在同一坐标系中。S01 在轴向应变 7.0% 时达到 **575.7 kPa**，S06 在 9.5% 时达到 **815.3 kPa**。实心点标记各自的峰值。
+
+## 选一份工作簿
+
+| 你想做什么 | 打开哪个文件 | 先试这一步 |
+| --- | --- | --- |
+| 用自己的数据画曲线 | [三轴与直剪模板](./geotech-curves.xlsx) | 在“三轴试验”把 C15 从 216 改成 240，检查 C22 和蓝线，再撤销 |
+| 比较 6 个试件的 18 条曲线 | [多表模拟数据](./simulated-specimens.xlsx) | 在“试件S06”核对 D 列峰值和末值 |
+| 排查横轴间距失真 | [折线图与 XY 散点图](./axis-spacing.xlsx) | 修改 B8:B12，比较同一组点在两张图中的位置 |
+
+## 三轴与直剪曲线怎么换数据？
+
+![三轴试验按围压分组，直剪试验按法向应力分组。两图分别以轴向应变和剪切位移为横轴，均为模拟数据。](./geotech-curves.png)
+
+1. 另存一份工作簿。两张表的黄色区域 `B8:E20` 各有 13 行，先清空示例，再按列粘贴数值。三组曲线共用 B 列横坐标。
+2. 三轴表的 B 列用百分数值，1.5% 填 **1.5**。直剪表的 B 列用毫米。C 至 E 列分别填各组偏应力或剪应力，单位均为 kPa。把 C7:E7 改成实际压力标签。
+3. 核对图例和第 22 行的最大值。超过 13 行时，需同时扩展图表的 X、Y 数据范围和最大值公式。若各组横坐标不同，应为每条曲线单独指定 X 列。
+
+样例数据仅用于绘图练习。最大值取自已填入的数值，不能直接作为工程设计参数。
+
+## 多张工作表如何统一量程？
+
+![六幅模拟应力应变曲线使用同一量程，便于横向比较。](./six-specimens.png)
 
 1. 打开任意一张表，选中 A1 至 D26，插入带直线和标记的 XY 散点图。A 列为轴向应变，B、C、D 列为三组偏应力。
 2. 对六张图统一设置横轴 0 到 12、纵轴 0 到 920。A 列把 9.5% 写成数值 9.5，轴标题标注 % 即可。换用其他数据前，先检查单位和极值。
@@ -22,54 +44,29 @@
 
 ## 为什么同一组点能画出两种形状？
 
-[下载可编辑的两图练习表](./axis-spacing.xlsx?raw=true)。五个模拟点都满足 **Y = 2X**。折线图把 X 当作分类标签，0 到 1 与 5 到 10 在图上等宽。右侧 XY 散点图按数值安排位置，后者的水平距离是前者的 5 倍，五个点排成直线。
+打开横轴间距练习表。五个模拟点都满足 **Y = 2X**。折线图把 X 当作分类标签，0 到 1 与 5 到 10 在图上等宽。右侧 XY 散点图按数值安排位置，后者的水平距离是前者的 5 倍，五个点排成直线。
 
 把黄色区域 `B8:B12` 改为 0、2、4、6、8，再看两幅图。这时相邻 X 的差都等于 2。把第三个数改成 3，观察哪幅图仍然是一条直线。
 
 ## Python
 
-将工作簿放在当前目录，在已安装 `openpyxl` 和 `matplotlib` 的 Python 环境中运行下方代码。它会输出一张共用坐标的英文对照图，按表打印改性组 B 的峰值、对应应变和末值。若已有同名图片，程序会停止，避免覆盖。示例只针对这份模拟表的结构和量程。
+如需批量绘图，在已安装 `openpyxl` 和 `matplotlib` 的 Python 3 环境里，进入解压目录运行以下命令。
 
-```python
-from pathlib import Path
-import math
-from openpyxl import load_workbook
-import matplotlib.pyplot as plt
-
-with Path("simulated-specimens.xlsx").open("rb") as src:
-    book = load_workbook(src)
-if len(book.worksheets) != 6:
-    raise ValueError("Expected six sheets")
-fig, axes = plt.subplots(3, 2, figsize=(9, 8), sharex=True, sharey=True)
-styles = [("Control", "#2056AC", "o"), ("Mix A", "#00836E", "s"),
-          ("Mix B", "#CB6013", "^")]
-for ax, sheet in zip(axes.flat, book.worksheets):
-    rows = [tuple(c.value for c in r) for r in sheet.rows][1:]
-    if len(rows) != 25 or any(len(r) != 4 or not all(
-            type(v) in (int, float) and math.isfinite(v) for v in r) for r in rows):
-        raise ValueError(sheet.title)
-    x, *curves = zip(*rows)
-    if not (0 <= min(x) <= max(x) <= 12 and
-            all(0 <= min(y) <= max(y) <= 920 for y in curves)):
-        raise ValueError("Check units and bounds: " + sheet.title)
-    for y, (label, color, marker) in zip(curves, styles):
-        ax.plot(x, y, color=color, label=label, marker=marker, markevery=4,
-                markersize=4, markerfacecolor="white", linewidth=1.7)
-    ax.set(xlim=(0, 12), ylim=(0, 920), xticks=(0, 4, 8, 12),
-           yticks=(0, 300, 600, 900), title=sheet.title[-3:])
-    ax.grid(axis="y", alpha=0.25)
-    peak = max(curves[2])
-    print(sheet.title, peak, x[curves[2].index(peak)], curves[2][-1])
-axes[0, 0].legend(ncol=3, loc="lower center", bbox_to_anchor=(1.1, 1.18))
-fig.text(0.5, 0.025, "Axial strain (%)", ha="center")
-fig.text(0.012, 0.5, "Deviator stress (kPa)", rotation=90, va="center")
-fig.text(0.98, 0.97, "SIMULATED DATA", ha="right", color="#536975")
-fig.subplots_adjust(left=0.09, right=0.98, top=0.89, bottom=0.09, hspace=0.32)
-with Path("comparison.png").open("xb") as out:
-    fig.savefig(out, format="png", dpi=180)
-plt.close(fig)
+```sh
+python plot_specimens.py
 ```
 
-## 需要按自己的表格排版？
+[查看绘图脚本](./plot_specimens.py)。脚本读取同目录的六张模拟数据表，生成英文拼图 `comparison.png`，逐表打印改性组 B 的峰值、对应应变和末值。若图片已存在，脚本会停止，避免覆盖。换用自己的表格前，请同步修改脚本中的表数、行数和量程检查。
 
-可以在闲鱼查看[同版多表绘图](https://www.goofish.com/item?id=1107236810497)或[单图与拼版](https://www.goofish.com/item?id=1106277559937)的付费服务。说明工作表数量、每图曲线数、单位、交付格式和期望时间即可。请勿在公开 Issue 上传未发表的数据或个人信息。
+## 需要按自己的版式出图？
+
+基础模板可免费下载。需要定制时，可在闲鱼按图量选择付费服务。
+
+- [多张同格式工作表批量绘图](https://www.goofish.com/item?id=1107236810497)　适合多个试件统一坐标、图例和配色。
+- [单图精修与多图拼版](https://www.goofish.com/item?id=1106277559937)　适合按目标版心宽度调整字号、线宽与分图编号。
+
+咨询时可以这样描述需求，方便确认工作量和交付时间。
+
+> 我从 GitHub 的 Excel 模板页过来。有 6 张表，每图 3 条曲线，希望排成 3 行 2 列，宽 170 mm，需要可编辑源文件和 PDF，期望周五前交付。
+
+首次沟通只需说明表格结构、单位和版式。请勿在公开 Issue 中上传未发表数据、客户资料或个人信息。
