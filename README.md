@@ -48,15 +48,24 @@ Editable Excel XY charts for triaxial and direct shear tests, with an optional P
 
 把黄色区域 `B8:B12` 改为 0、2、4、6、8，再看两幅图。这时相邻 X 的差都等于 2。把第三个数改成 3，观察哪幅图仍然是一条直线。
 
-## Python
+## Python 批量检查与绘图
 
-如需批量绘图，在已安装 `openpyxl` 和 `matplotlib` 的 Python 3 环境里，进入解压目录运行以下命令。
+使用 [当前源码 ZIP](https://github.com/fffiveyou/excel-test-curves-gallery/archive/refs/heads/main.zip) 中的 [绘图脚本](./plot_specimens.py)。上方 v1.0.0 模板包保留旧脚本。进入解压目录，先用 Python 3 和 `openpyxl` 核对数据，绘图时另需 `matplotlib`。
 
 ```sh
+python plot_specimens.py --check-only --summary peaks.csv
 python plot_specimens.py
+python plot_specimens.py --input my-tests.xlsx --output my-tests.png --summary my-tests.csv
 ```
 
-[查看绘图脚本](./plot_specimens.py)。脚本读取同目录的六张模拟数据表，生成英文拼图 `comparison.png`，逐表打印改性组 B 的峰值、对应应变和末值。若图片已存在，脚本会停止，避免覆盖。换用自己的表格前，请同步修改脚本中的表数、行数和量程检查。
+第一条命令导出可用 Excel 打开的 18 行汇总，包含各组点数、峰值、首次达到峰值的轴向应变和末值。第二条命令生成 `comparison.png`。第三条用于自己的工作簿。已有图片和 CSV 会保留，请给新结果换名。脚本不修改输入文件。
+
+- 复制 `simulated-specimens.xlsx`，保留六张表的名称、顺序与首行表头。各表可以有不同的行数，每表至少两行，三组曲线共用 A 列。
+- 仅适用于单调加载示例。A 列按递增顺序填 0 到 12 的百分数值，例如 1.5% 输入 **1.5**，使用常规数字格式。B 至 D 列填 0 到 920 kPa 的偏应力。超出量程时先核对单位，保留原始值。
+- 只粘贴数值，不保留公式。中间空行、缺值、重复应变或量程错误会指出表名和位置。循环加载和卸载数据需另行处理，不能通过排序改变试验历程。
+- 原始示例标为模拟数据，其他文件只标为用户工作簿。格式校验通过不代表试验或工程参数已经验证。
+
+运行 `python -m unittest test_plot_specimens` 可离线检查样例结果、异常输入和已有文件保护。
 
 ## 需要按自己的版式出图？
 
