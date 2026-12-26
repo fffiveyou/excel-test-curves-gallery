@@ -1,6 +1,6 @@
 # Excel 岩土试验曲线模板 | Geotechnical Test Curves
 
-**[免费下载完整模板包 ZIP](https://github.com/fffiveyou/excel-test-curves-gallery/releases/download/v1.0.0/excel-test-curves-v1.0.0.zip)**　[查看版本与校验值](https://github.com/fffiveyou/excel-test-curves-gallery/releases/tag/v1.0.0)　[六图拼版示例](./six-specimens.png)
+**[免费下载完整模板包 ZIP](https://github.com/fffiveyou/excel-test-curves-gallery/releases/download/v1.1.0/excel-test-curves-v1.1.0.zip)**　[查看版本与校验值](https://github.com/fffiveyou/excel-test-curves-gallery/releases/tag/v1.1.0)　[六图拼版示例](./six-specimens.png)
 
 用 Excel 画三轴和直剪曲线，比较不同试件的峰值。解压后先打开 `geotech-curves.xlsx`，改一个数就能看到曲线和最大值一起更新。无需宏或 Python。
 
@@ -50,7 +50,7 @@ Editable Excel XY charts for triaxial and direct shear tests, with an optional P
 
 ## Python 批量检查与绘图
 
-使用 [当前源码 ZIP](https://github.com/fffiveyou/excel-test-curves-gallery/archive/refs/heads/main.zip) 中的 [绘图脚本](./plot_specimens.py)。上方 v1.0.0 模板包保留旧脚本。进入解压目录，先用 Python 3 和 `openpyxl` 核对数据，绘图时另需 `matplotlib`。
+上方 v1.1.0 模板包已包含[绘图脚本](./plot_specimens.py)和离线测试。进入解压目录，先用 Python 3 和 `openpyxl` 核对数据，绘图时另需 `matplotlib`。
 
 ```sh
 python plot_specimens.py --check-only --summary peaks.csv
