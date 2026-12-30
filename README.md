@@ -1,71 +1,36 @@
-# Excel 岩土试验曲线模板 | Geotechnical Test Curves
+# Excel 岩土试验曲线模板
 
-**[免费下载完整模板包 ZIP](https://github.com/fffiveyou/excel-test-curves-gallery/releases/download/v1.1.0/excel-test-curves-v1.1.0.zip)**　[查看版本与校验值](https://github.com/fffiveyou/excel-test-curves-gallery/releases/tag/v1.1.0)　[六图拼版示例](./six-specimens.png)
+**[下载完整模板包 v1.1.0](https://github.com/fffiveyou/excel-test-curves-gallery/releases/download/v1.1.0/excel-test-curves-v1.1.0.zip)** · [版本与校验值](https://github.com/fffiveyou/excel-test-curves-gallery/releases/tag/v1.1.0) · [使用说明](使用说明.md) · [开发约定](AGENTS.md)
 
-用 Excel 画三轴和直剪曲线，比较不同试件的峰值。解压后先打开 `geotech-curves.xlsx`，改一个数就能看到曲线和最大值一起更新。无需宏或 Python。
+在 Excel 中画三轴和直剪曲线，或把多组试件放在同一量程下比较。模板自带可编辑的 XY 散点图，**不用启用宏，基础绘图也无需 Python**。
 
-Editable Excel XY charts for triaxial and direct shear tests, with an optional Python example for six stress–strain plots. All data are simulated.
+[![三轴试验工作表，左侧黄色区域输入数据，下方显示峰值，右侧绘制三条偏应力曲线](worksheet.png)](worksheet.png)
 
-![左图分别取 600 和 900 kPa 为纵轴上限，右图共用 900 kPa 上限。两条模拟曲线的峰值相差 239.6 kPa。](./shared-scale.png)
+上图由 Excel 导出 v1.1.0 的“三轴试验”工作表。全部示例使用模拟数据，仅供绘图练习。
 
-左边两幅图中，峰值都接近图顶。右图保留了两组曲线各自的 25 个数据点，把两条曲线放在同一坐标系中。S01 在轴向应变 7.0% 时达到 **575.7 kPa**，S06 在 9.5% 时达到 **815.3 kPa**。实心点标记各自的峰值。
+## 先试改一个数
 
-## 选一份工作簿
+1. 解压 ZIP，打开 `geotech-curves.xlsx`，另存一份副本。
+2. 在 **三轴试验** 表把 `C15` 从 **216** 改成 **240**，按回车。
+3. 查看蓝线在轴向应变 4% 处的点，核对 `C22` 是否变为 **240 kPa**。按 `Ctrl+Z` 撤销练习。
 
-| 你想做什么 | 打开哪个文件 | 先试这一步 |
+## 选哪份工作簿
+
+| 要完成的任务 | 工作簿 | 第一步 |
 | --- | --- | --- |
-| 用自己的数据画曲线 | [三轴与直剪模板](./geotech-curves.xlsx) | 在“三轴试验”把 C15 从 216 改成 240，检查 C22 和蓝线，再撤销 |
-| 比较 6 个试件的 18 条曲线 | [多表模拟数据](./simulated-specimens.xlsx) | 在“试件S06”核对 D 列峰值和末值 |
-| 排查横轴间距失真 | [折线图与 XY 散点图](./axis-spacing.xlsx) | 修改 B8:B12，比较同一组点在两张图中的位置 |
+| 用自己的数据绘制三轴或直剪曲线 | [geotech-curves.xlsx](geotech-curves.xlsx) | [替换黄色输入区](使用说明.md#替换三轴和直剪数据) |
+| 看懂为什么横轴间距会失真 | [axis-spacing.xlsx](axis-spacing.xlsx) | [比较折线图和散点图](使用说明.md#核对横轴间距) |
+| 对比六个试件、共 18 条曲线 | [simulated-specimens.xlsx](simulated-specimens.xlsx) | [统一量程并核对峰值](使用说明.md#统一量程并核对峰值) |
 
-## 三轴与直剪曲线怎么换数据？
+## 为什么要统一量程
 
-![三轴试验按围压分组，直剪试验按法向应力分组。两图分别以轴向应变和剪切位移为横轴，均为模拟数据。](./geotech-curves.png)
+[![左侧分图各自缩放，右侧把 S01 和 S06 的模拟曲线放进同一坐标系比较](shared-scale.png)](shared-scale.png)
 
-1. 另存一份工作簿。两张表的黄色区域 `B8:E20` 各有 13 行，先清空示例，再按列粘贴数值。三组曲线共用 B 列横坐标。
-2. 三轴表的 B 列用百分数值，1.5% 填 **1.5**。直剪表的 B 列用毫米。C 至 E 列分别填各组偏应力或剪应力，单位均为 kPa。把 C7:E7 改成实际压力标签。
-3. 核对图例和第 22 行的最大值。超过 13 行时，需同时扩展图表的 X、Y 数据范围和最大值公式。若各组横坐标不同，应为每条曲线单独指定 X 列。
+左边两幅图的峰值都接近图顶。放到右边同一坐标系，能看出 S01 在 7.0% 达到 **575.7 kPa**，S06 在 9.5% 达到 **815.3 kPa**，两者相差 **239.6 kPa**。统一量程保留了每条曲线原来的 25 个数据点。
 
-样例数据仅用于绘图练习。最大值取自已填入的数值，不能直接作为工程设计参数。
+[三轴与直剪示例](geotech-curves.png) · [六图拼版](six-specimens.png) · [可选的 Python 批量绘图](使用说明.md#批量检查与绘图) · [常见问题](使用说明.md#常见问题)
 
-## 多张工作表如何统一量程？
-
-![六幅模拟应力应变曲线使用同一量程，便于横向比较。](./six-specimens.png)
-
-1. 打开任意一张表，选中 A1 至 D26，插入带直线和标记的 XY 散点图。A 列为轴向应变，B、C、D 列为三组偏应力。
-2. 对六张图统一设置横轴 0 到 12、纵轴 0 到 920。A 列把 9.5% 写成数值 9.5，轴标题标注 % 即可。换用其他数据前，先检查单位和极值。
-3. 切换到 `试件S06`，在空白单元格输入下列公式。D 列最后一个点比最高点低 6.2 kPa。
-
-| 核对项 | Excel 公式 | 本例结果 |
-| --- | --- | ---: |
-| 改性组 B 的峰值 | `=MAX(D2:D26)` | 815.3 kPa |
-| 首次达到峰值时的轴向应变 | `=INDEX(A2:A26,MATCH(MAX(D2:D26),D2:D26,0))` | 9.5% |
-| 末值 | `=D26` | 809.1 kPa |
-
-## 为什么同一组点能画出两种形状？
-
-打开横轴间距练习表。五个模拟点都满足 **Y = 2X**。折线图把 X 当作分类标签，0 到 1 与 5 到 10 在图上等宽。右侧 XY 散点图按数值安排位置，后者的水平距离是前者的 5 倍，五个点排成直线。
-
-把黄色区域 `B8:B12` 改为 0、2、4、6、8，再看两幅图。这时相邻 X 的差都等于 2。把第三个数改成 3，观察哪幅图仍然是一条直线。
-
-## Python 批量检查与绘图
-
-上方 v1.1.0 模板包已包含[绘图脚本](./plot_specimens.py)和离线测试。进入解压目录，先用 Python 3 和 `openpyxl` 核对数据，绘图时另需 `matplotlib`。
-
-```sh
-python plot_specimens.py --check-only --summary peaks.csv
-python plot_specimens.py
-python plot_specimens.py --input my-tests.xlsx --output my-tests.png --summary my-tests.csv
-```
-
-第一条命令导出可用 Excel 打开的 18 行汇总，包含各组点数、峰值、首次达到峰值的轴向应变和末值。第二条命令生成 `comparison.png`。第三条用于自己的工作簿。已有图片和 CSV 会保留，请给新结果换名。脚本不修改输入文件。
-
-- 复制 `simulated-specimens.xlsx`，保留六张表的名称、顺序与首行表头。各表可以有不同的行数，每表至少两行，三组曲线共用 A 列。
-- 仅适用于单调加载示例。A 列按递增顺序填 0 到 12 的百分数值，例如 1.5% 输入 **1.5**，使用常规数字格式。B 至 D 列填 0 到 920 kPa 的偏应力。超出量程时先核对单位，保留原始值。
-- 只粘贴数值，不保留公式。中间空行、缺值、重复应变或量程错误会指出表名和位置。循环加载和卸载数据需另行处理，不能通过排序改变试验历程。
-- 原始示例标为模拟数据，其他文件只标为用户工作簿。格式校验通过不代表试验或工程参数已经验证。
-
-运行 `python -m unittest test_plot_specimens` 可离线检查样例结果、异常输入和已有文件保护。
+Editable Excel charts for triaxial and direct shear tests. All examples use simulated data. Python is optional for batch checks and plotting.
 
 ## 需要按自己的版式出图？
 
